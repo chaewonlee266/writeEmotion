@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIXED EMOTION</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="index-screen" onclick="goToCollectData()" role="button" tabindex="0" aria-label="Enter Mixed Emotion">
+    <h1 class="title">MIXED EMOTION</h1>
+    <p>This website help you look back your emotions of the day</p>
+    <p class="hint">Click anywhere to begin</p>
+  </main>
+
+  <script>
+    function goToCollectData() {
+      window.location.href = "collectData.html";
+    }
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        goToCollectData();
+      }
+    });
+  </script>
+</body>
+</html>
