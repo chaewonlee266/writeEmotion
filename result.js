@@ -27,17 +27,17 @@ function renderBreakdown(data) {
 
   const angerEl = document.getElementById("anger-stat");
   if (angerEl) {
-    angerEl.textContent = `ANGER: ${data.anger} (${pct(data.anger)}%)`;
+    angerEl.textContent = `ANGER: ${data.anger}`;
   }
 
   const happinessEl = document.getElementById("happiness-stat");
   if (happinessEl) {
-    happinessEl.textContent = `HAPPINESS: ${data.happiness} (${pct(data.happiness)}%)`;
+    happinessEl.textContent = `HAPPINESS: ${data.happiness}`;
   }
 
   const sadnessEl = document.getElementById("sadness-stat");
   if (sadnessEl) {
-    sadnessEl.textContent = `SADNESS: ${data.sadness} (${pct(data.sadness)}%)`;
+    sadnessEl.textContent = `SADNESS: ${data.sadness}`;
   }
 }
 
