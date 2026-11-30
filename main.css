@@ -16,19 +16,10 @@ body {
   font-size: 12px;
 }
 
-.btnTo2:hover,
-.btnTo3:hover {
-  background-color: #23211e;
-  color: #f0edea;
-  border-color: #23211e;
-}
-
-/* 1구역 안쪽(화면 하단 쪽)에 배치 → 2구역(100vh)으로 이동 */
 .btnTo2 {
   top: calc(100vh - 70px);
 }
 
-/* 2구역 안쪽(2구역 하단 쪽)에 배치 → 3구역(200vh)으로 이동 */
 .btnTo3 {
   top: calc(200vh - 70px);
 }
