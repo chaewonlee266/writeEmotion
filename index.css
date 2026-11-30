@@ -1,38 +1,49 @@
+html,
 body {
-  position: relative;
   margin: 0;
   padding: 0;
+  min-height: 100%;
   background-color: #f0edea;
-}
-
-.btnTo2,
-.btnTo3 {
-  position: absolute;
-  left: 100px; /* 슬라이더·병 쪽과 세로 라인 맞추기 편한 값 */
-  z-index: 10;
-  padding: 8px 16px;
-  background-color: rgba(240, 237, 234, 0.92);
   color: #23211e;
-  border: 1px solid #c9c3bc;
-  border-radius: 999px;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 12px;
+}
+
+.index-screen {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
   cursor: pointer;
+  user-select: none;
 }
 
-.btnTo2:hover,
-.btnTo3:hover {
-  background-color: #23211e;
-  color: #f0edea;
-  border-color: #23211e;
+.index-screen h1 {
+  margin: 0 0 16px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 6vw, 56px);
+  font-weight: normal;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
 }
 
-/* 1구역 안쪽(화면 하단 쪽)에 배치 → 2구역(100vh)으로 이동 */
-.btnTo2 {
-  top: calc(100vh - 70px);
+.index-screen h4 {
+  margin: 0 0 36px;
+  max-width: 440px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-weight: normal;
+  line-height: 1.65;
+  color: #4a453f;
 }
 
-/* 2구역 안쪽(2구역 하단 쪽)에 배치 → 3구역(200vh)으로 이동 */
-.btnTo3 {
-  top: calc(200vh - 70px);
+.index-screen .hint {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7c756d;
 }
