@@ -3,12 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YOUR MIXED EMOTION</title>
+  <title>MIXED EMOTION</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+  <link rel="stylesheet" type="text/css" href="main.css">
 </head>
 <body>
-  
+  <button type="button" class="btnTo2" onclick="scrollToSection(1)">
+    Mix the emotions
+  </button>
+  <button type="button" class="btnTo3" onclick="scrollToSection(2)">
+    Write Reflection
+  </button>
 
   <script src="main.js"></script>
+  <script>
+    function scrollToSection(index) {
+      const targetY = window.innerHeight * index;
+      window.scrollTo({
+        top: targetY,
+        behavior: "smooth"
+      });
+    }
+  </script>
 </body>
 </html>

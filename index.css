@@ -1,0 +1,38 @@
+body {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  background-color: #f0edea;
+}
+
+.btnTo2,
+.btnTo3 {
+  position: absolute;
+  left: 100px; /* 슬라이더·병 쪽과 세로 라인 맞추기 편한 값 */
+  z-index: 10;
+  padding: 8px 16px;
+  background-color: rgba(240, 237, 234, 0.92);
+  color: #23211e;
+  border: 1px solid #c9c3bc;
+  border-radius: 999px;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.btnTo2:hover,
+.btnTo3:hover {
+  background-color: #23211e;
+  color: #f0edea;
+  border-color: #23211e;
+}
+
+/* 1구역 안쪽(화면 하단 쪽)에 배치 → 2구역(100vh)으로 이동 */
+.btnTo2 {
+  top: calc(100vh - 70px);
+}
+
+/* 2구역 안쪽(2구역 하단 쪽)에 배치 → 3구역(200vh)으로 이동 */
+.btnTo3 {
+  top: calc(200vh - 70px);
+}
