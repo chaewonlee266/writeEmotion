@@ -23,3 +23,29 @@ body {
 .btnTo3 {
   top: calc(200vh - 70px);
 }
+
+input[type="range"].emotion-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 0;
+  outline: none;
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    var(--fill-color) 0%,
+    var(--fill-color) var(--pct, 20%),
+    #dcdad7 var(--pct, 20%),
+    #dcdad7 100%
+  );
+}
+input[type="range"].emotion-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--fill-color);
+  border: none;
+  cursor: pointer;
+}

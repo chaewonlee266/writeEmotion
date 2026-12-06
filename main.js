@@ -2,17 +2,30 @@
   let sliderR, sliderG, sliderB;
   let journalInput;
 
+function setupSlider(slider, x, y, w, colorHex) {
+  slider.addClass("emotion-slider");
+  slider.position(x, y);
+  slider.style("width", `${w}px`);
+  slider.elt.style.setProperty("--fill-color", colorHex);
+  slider.elt.style.setProperty("--pct", `${slider.value()}%`);
+}
+
 function setup() {
   createCanvas(windowWidth, windowHeight * 3);
   textFont("helvetica")
 
 //sec1
-  sliderR=createSlider(0,100,20);
-  sliderR.position(20,50);
-  sliderG=createSlider(0,100,20);
-  sliderG.position(20,90);  
-  sliderB=createSlider(0,100,20);
-  sliderB.position(20,130);  
+let sliderW=windowWidth * 0.45
+let sliderX = windowWidth / 2 - sliderW / 2;
+
+sliderR = createSlider(0, 100, 20);
+  setupSlider(sliderR, sliderX, 125, sliderW, "#9a6167");
+
+  sliderG = createSlider(0, 100, 20);
+  setupSlider(sliderG, sliderX, 185, sliderW, "#a4c199");
+
+  sliderB = createSlider(0, 100, 20);
+  setupSlider(sliderB, sliderX, 245, sliderW, "#98b3c8") 
  
 //sec3
   journalInput=createElement("textarea");
@@ -29,6 +42,13 @@ function draw() {
   let valG=sliderG.value();
   let valB=sliderB.value();
   let total=valR+valG+valB
+
+let sliderW = windowWidth * 0.45;
+let sliderX = windowWidth / 2 - sliderW / 2;
+
+sliderR.elt.style.setProperty("--pct", `${valR}%`);
+sliderG.elt.style.setProperty("--pct", `${valG}%`);
+sliderB.elt.style.setProperty("--pct", `${valB}%`);
 
   r = map(valR, 0, 100, 50, 220);
   g = map(valG, 0, 100, 80, 200); 
@@ -48,14 +68,18 @@ function draw() {
   //sec1
   fill(0);
   noStroke();
-  textSize(12);
-  text("Anger / Disgust", 165, 65);
-  text("Embarrassment / Guilt", 165, 105);
-  text("Sadness / Destress", 165, 145);
+  textSize(13);
+  textAlign(LEFT, BOTTOM);
+  text("Anger / Disgust", sliderX, 118);
+  text("Embarrassment / Guilt", sliderX, 178);
+  text("Sadness / Destress", sliderX, 238);
+  textAlign(LEFT, BASELINE);
 
 //sec2
-  let inkH = map(total, 0, 300, 0, 165);
-  let surfaceY = windowHeight + 495 - inkH; 
+let centerX=windowWidth/2;
+let topY=windowHeight+285;
+let inkH = map(total, 0, 300, 0, 215);
+let surfaceY = (topY + 238) - inkH; 
 
   if (inkH > 1) {
     fill(r, g, b, 185);
@@ -63,29 +87,29 @@ function draw() {
     beginShape();
     for (let i = 0; i <= 20; i++) {
       let t = i / 20;
-      let px = lerp(105, 295, t);
+      let px = lerp(centerX - 93, centerX + 93, t);
       let wave = sin(frameCount * 0.04 + t * TWO_PI) * 2.8;
       vertex(px, surfaceY + wave);
     }
-    vertex(295, windowHeight+495);
-    vertex(105, windowHeight+495);
+    vertex(centerX + 93, topY + 238);
+    vertex(centerX - 93, topY +238);
     endShape(CLOSE);
   }
-
-//sec2
-  noFill();
-  stroke(255);
-  strokeWeight(5);
-  rect(166, windowHeight + 289, 68, 26, 2);
-  line(162, windowHeight + 289, 238, windowHeight + 289);
-  rect(100, windowHeight + 315, 200, 185, 8);
   
-  stroke(255, 255, 255, 120);
-  fill(240, 237, 234);
-  stroke(255, 255, 255, 170);
-  strokeWeight(5);
-  line(112, windowHeight + 327, 112, windowHeight + 340);
-  line(112, windowHeight + 360, 112, windowHeight + 486);
+  fill(166, 134, 98);
+  stroke(122, 96, 68, 145);
+  strokeWeight(1.2);
+  rect(centerX - 26, topY - 34, 52, 19, 3);
+  noStroke();
+  fill(255, 255, 255, 55);
+  rect(centerX - 23, topY - 32, 46, 3, 2);
+
+
+  fill(249, 247, 244, 50);
+  stroke(255);
+  strokeWeight(2);
+  rect(centerX - 29, topY - 24, 58, 24, 2);
+  rect(centerX - 100, topY, 200, 245, 14);
 
 //sec3
   let targetChars = round(30 + (total / 300) * 170);
