@@ -2,7 +2,7 @@
   let sliderR, sliderG, sliderB;
   let journalInput;
 
-function setupSlider(slider, x, y, w, colorHex) {
+  function setupSlider(slider, x, y, w, colorHex) {
   slider.addClass("emotion-slider");
   slider.position(x, y);
   slider.style("width", `${w}px`);
@@ -28,10 +28,14 @@ sliderR = createSlider(0, 100, 20);
   setupSlider(sliderB, sliderX, 245, sliderW, "#98b3c8") 
  
 //sec3
+  let journalW = constrain(windowWidth * 0.45, 260, 520);
+  let journalH = constrain(windowWidth * 0.16, 130, 180);
+  let journalX = windowWidth / 2 - journalW / 2;
+
   journalInput=createElement("textarea");
   journalInput.style("font-family", "Georgia");
-  journalInput.position(100, windowHeight * 2 + 260);
-  journalInput.size(300, 150);
+  journalInput.position(journalX, windowHeight * 2 + 260);
+  journalInput.size(journalW, journalH);
 
 }
 
@@ -112,22 +116,27 @@ let surfaceY = (topY + 238) - inkH;
   rect(centerX - 100, topY, 200, 245, 14);
 
 //sec3
+
   let targetChars = round(30 + (total / 300) * 170);
   let currentChars = journalInput.value().length;
+  let journalW = constrain(windowWidth * 0.45, 260, 520); 
+  let journalH = constrain(windowWidth * 0.16, 130, 180); 
+  let journalX = windowWidth / 2 - journalW / 2; 
+  let journalTopY = windowHeight * 2 + 260;
 
   fill(0);
   noStroke();
   textSize(14);
-  text("WRITE YOUR REFLECTION", 100, windowHeight * 2 + 240);
+  text("WRITE YOUR REFLECTION", journalX, journalTopY - 20);
 
   textSize(12);
-  text(`${currentChars} / ${targetChars} chars`, 100, windowHeight * 2 + 435);
+  text(`${currentChars} / ${targetChars} chars`, journalX, journalTopY + journalH + 25);
 
   if (currentChars >= targetChars && total > 0) {
     fill(35, 33, 30);
     textSize(13);
-    text(`Anger / Disgust: ${perR}%`, 100, windowHeight * 2 + 465);
-    text(`Embarrassment / Guilt: ${perG}%`, 100, windowHeight * 2 + 488);
-    text(`Sadness / Destress: ${perB}%`, 100, windowHeight * 2 + 511);
+    text(`Anger / Disgust: ${perR}%`, journalX, journalTopY + journalH + 55); 
+    text(`Embarrassment / Guilt: ${perG}%`, journalX, journalTopY + journalH + 78); 
+    text(`Sadness / Destress: ${perB}%`, journalX, journalTopY + journalH + 101); 
   }
 }
