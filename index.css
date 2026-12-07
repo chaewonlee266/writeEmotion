@@ -23,6 +23,7 @@ body {
 
 .index-screen h1 {
   margin: 0 0 16px;
+  font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(32px, 6vw, 56px);
   font-weight: normal;
   letter-spacing: 0.14em;
@@ -31,7 +32,8 @@ body {
 
 .index-screen h4 {
   margin: 0 0 36px;
-  max-width: 445px;
+  max-width: 440px;
+  font-family: Georgia, "Times New Roman", serif;
   font-size: 16px;
   font-weight: normal;
   line-height: 1.65;

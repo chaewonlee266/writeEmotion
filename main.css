@@ -63,3 +63,47 @@ input[type="range"].emotion-slider::-webkit-slider-thumb {
   border: none;
   cursor: pointer;
 }
+
+textarea.journal-box {
+  box-sizing: border-box;
+  padding: 14px 16px;
+  background-color: rgba(255, 255, 255, 0.4); 
+  border: 2px solid rgba(35, 33, 30, 0.4);               
+  color: #23211e; // 👈 바뀐 부분 (#rgba 오타 수정 -> 차콜 글씨색 적용)
+  font-family: "Georgia", serif;
+  font-size: 14px;
+  line-height: 1.65;
+  resize: none;                     
+  outline: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+textarea.journal-box::placeholder {
+  color: rgba(35, 33, 30, 0.4);
+  font-style: italic;
+}
+
+.download-btn { // 👈 바뀐 부분 (다른 버튼과 통일된 종이·차콜 스타일)
+  position: absolute;
+  transform: translateX(-50%);
+  z-index: 10;
+  padding: 10px 24px;
+  background-color: transparent;
+  border: 1px solid rgba(35, 33, 30, 0.35);
+  border-radius: 999px;
+  color: #23211e;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.download-btn:hover { // 👈 바뀐 부분
+  background-color: rgba(35, 33, 30, 0.06);
+  border-color: #23211e;
+}
+
+.download-btn:active { // 👈 바뀐 부분
+  transform: translateX(-50%) scale(0.98);
+}

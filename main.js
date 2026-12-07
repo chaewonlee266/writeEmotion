@@ -1,6 +1,8 @@
   let r,g,b;
   let sliderR, sliderG, sliderB;
   let journalInput;
+  let downloadBtn;
+  let journalW;
 
   function setupSlider(slider, x, y, w, colorHex) {
   slider.addClass("emotion-slider");
@@ -29,17 +31,23 @@ sliderB = createSlider(0, 100, 20);
 setupSlider(sliderB, sliderX, sec1CenterY + 119, sliderW, "#98b3c8");
  
 //sec3
-  let journalW = constrain(windowWidth * 0.45, 260, 520);
+  journalW = constrain(windowWidth * 0.45, 260, 520);
   let journalH = constrain(windowWidth * 0.16, 130, 180);
   let journalX = windowWidth / 2 - journalW / 2;
   let sec3CenterY = windowHeight * 2 + windowHeight * 0.5;
   let journalTopY = sec3CenterY - journalH / 2;
 
   journalInput=createElement("textarea");
+  journalInput.addClass("journal-box");
   journalInput.style("font-family", "Georgia");
   journalInput.position(journalX, journalTopY);
   journalInput.attribute("placeholder", "Write up to the character count below...");
   journalInput.size(journalW, journalH);
+
+  downloadBtn = createButton("DOWNLOAD"); 
+  downloadBtn.addClass("download-btn"); 
+  downloadBtn.hide(); 
+  downloadBtn.mousePressed(downloadEmotionRecord);
 
 }
 
@@ -94,9 +102,11 @@ sliderB.elt.style.setProperty("--pct", `${valB}%`);
   textSize(20);
   textLeading(28);
   fill(65,62,59);
-  text("Adjust the sliders based on the emotions you felt today\nMove through each feeling at your own pace",
-    sliderX,sec1CenterY - 145);
-    textLeading(16);
+  textAlign(CENTER, TOP);
+  text("ADJUST THE SLIDERS BASED ON THE EMOTIONS YOU FELT TODAY\nMOVE THROUGH EACH FEELING AT YOUR OWN PACE",
+    windowWidth / 2,
+    sec1CenterY - 145);
+    textLeading(30);
 
 //sec2
 let centerX=windowWidth/2;
@@ -114,10 +124,11 @@ let surfaceY = liquidBottomY - inkH;
   textLeading(28);
   fill(65,62,59);
   textAlign(CENTER, TOP);
-  text("This is the color and amount of the emotions you feel\nAll feelings are okay—what matters is taking time to process them",
-    centerX,topY - 145);
+ text("THIS IS THE COLOR AND AMOUNT OF THE EMOTIONS YOU FEEL\nALL FEELINGS ARE OKAY—WHAT MATTERS IS TAKING TIME TO PROCESS THEM", // 👈 바뀐 부분 (모두 대문자로 변경)
+    centerX,
+    topY - 145);
    textAlign(LEFT, BASELINE);
-  textLeading(16);
+  textLeading(30);
 
   if (inkH > 1) {
     fill(r, g, b, 185);
@@ -155,8 +166,9 @@ let surfaceY = liquidBottomY - inkH;
   let journalW = constrain(windowWidth * 0.45, 260, 520); 
   let journalH = constrain(windowWidth * 0.16, 130, 180); 
   let journalX = windowWidth / 2 - journalW / 2; 
-  let sec3CenterY = windowHeight * 2 + windowHeight * 0.5
-  let journalTopY = sec3CenterY - journalH / 2;
+  let sec3CenterY = windowHeight * 2 + windowHeight * 0.5;
+  let sec3OffsetY = 65;
+  let journalTopY = sec3CenterY - journalH / 2 - sec3OffsetY;
 
   journalInput.position(journalX, journalTopY);
   journalInput.size(journalW, journalH);
@@ -164,13 +176,16 @@ let surfaceY = liquidBottomY - inkH;
   fill(0);
   noStroke();
   textSize(20);
-  textLeading(28);
+  textLeading(30);
   fill(65, 62, 59); 
+  textAlign(CENTER, TOP);
   text( 
-    "Write about how you feel today\nDescribe what your mood is like and why you felt that way", // 👈 바뀐 부분
-    journalX, 
-    journalTopY - 72);
-  textLeading(16);
+    "WRITE ABOUT HOW YOU FEEL TODAY\nDESCRIBE WHAT YOUR MOOD IS LIKE AND WHY YOU FELT THAT WAY",
+    windowWidth / 2, 
+    journalTopY - 72
+  );
+  textAlign(LEFT, BASELINE);
+  textLeading(30);
   
   fill(0);
   textSize(12);
@@ -256,6 +271,155 @@ let surfaceY = liquidBottomY - inkH;
       tableBottomY + 20
     );
 
-    textAlign(LEFT, BASELINE); 
+    let expBottomY = tableBottomY + 64; 
+    downloadBtn.position(labelX + labelW / 2, expBottomY + 32); 
+    downloadBtn.show();
+
+    textAlign(LEFT, BASELINE);
+  } else {
+    if (downloadBtn) downloadBtn.hide();
   }
+}
+
+function downloadEmotionRecord() { // 👈 바뀐 부분 (.txt -> 섹션 3 스타일 .png 저장으로 변경)
+  let valR = sliderR.value();
+  let valG = sliderG.value();
+  let valB = sliderB.value();
+  let total = valR + valG + valB;
+
+  let perR = total > 0 ? round((valR / total) * 100) : 0;
+  let perG = total > 0 ? round((valG / total) * 100) : 0;
+  let perB = total > 0 ? round((valB / total) * 100) : 0;
+
+  let hexR = hex(constrain(round(r), 0, 255), 2);
+  let hexG = hex(constrain(round(g), 0, 255), 2);
+  let hexB = hex(constrain(round(b), 0, 255), 2);
+  let hexCode = `#${hexR}${hexG}${hexB}`;
+
+  let now = new Date();
+  let yy = String(now.getFullYear()).slice(-2);
+  let mm = String(now.getMonth() + 1).padStart(2, "0");
+  let dd = String(now.getDate()).padStart(2, "0");
+  let todayStr = `${yy}${mm}${dd}`;
+
+  let journalText = journalInput.value();
+  let cardW = max(360, round(journalW + 80)); // 👈 바뀐 부분 (카드 가로 폭)
+  let padX = 40;
+  let innerW = cardW - padX * 2;
+
+  // 임시 그래픽으로 일기 줄바꿈 높이 계산
+  let tempG = createGraphics(innerW, 200);
+  tempG.textFont("Georgia");
+  tempG.textSize(14);
+  let lines = wrapTextLines(tempG, journalText, innerW);
+  tempG.remove();
+
+  let journalBoxH = max(130, lines.length * 23 + 32);
+  let labelBlockH = 265;
+  let cardH = 48 + journalBoxH + 24 + labelBlockH + 44;
+
+  let pg = createGraphics(cardW, cardH); // 👈 바뀐 부분 (다운로드용 이미지 캔버스 생성)
+  pg.background(240, 237, 234); // 👈 바뀐 부분 (섹션 배경과 동일한 종이색)
+
+  // 1. 내가 쓴 일기 박스
+  let boxY = 48;
+  pg.fill(255, 255, 255, 110);
+  pg.stroke(35, 33, 30, 110);
+  pg.strokeWeight(1.5);
+  pg.rect(padX, boxY, innerW, journalBoxH);
+
+  pg.noStroke();
+  pg.fill(35, 33, 30);
+  pg.textFont("Georgia");
+  pg.textSize(14);
+  pg.textAlign(LEFT, TOP);
+  for (let i = 0; i < lines.length; i++) {
+    pg.text(lines[i], padX + 16, boxY + 14 + i * 23);
+  }
+
+  // 2. 성분표 라벨 (섹션 3과 동일한 구조)
+  let ly = boxY + journalBoxH + 28;
+  pg.textFont("Helvetica Neue");
+  pg.stroke(35, 33, 30);
+  pg.strokeWeight(3.5);
+  pg.line(padX, ly, padX + innerW, ly);
+
+  pg.noStroke();
+  pg.fill(35, 33, 30);
+  pg.textSize(min(26, innerW * 0.062));
+  pg.textAlign(LEFT, CENTER);
+  pg.text(`MIXED EMOTION ${hexCode}`, padX, ly + 24);
+
+  pg.stroke(35, 33, 30);
+  pg.strokeWeight(3.5);
+  pg.line(padX, ly + 48, padX + innerW, ly + 48);
+
+  let ty = ly + 68;
+  pg.noStroke();
+  pg.fill(35, 33, 30);
+  pg.textSize(12);
+  pg.textAlign(RIGHT, BOTTOM);
+  pg.text("% DAILY VALUE", padX + innerW, ty);
+
+  let rows = [
+    { name: "ANGER / DISGUST", pct: `${perR}%` },
+    { name: "EMBARRASSMENT / GUILT", pct: `${perG}%` },
+    { name: "SADNESS / DESTRESS", pct: `${perB}%` }
+  ];
+
+  let rowH = 34;
+  for (let i = 0; i < rows.length; i++) {
+    let y1 = ty + 6 + i * rowH;
+    let yMid = y1 + rowH / 2;
+
+    pg.stroke(35, 33, 30, 180);
+    pg.strokeWeight(1.2);
+    pg.line(padX, y1, padX + innerW, y1);
+
+    pg.noStroke();
+    pg.fill(35, 33, 30);
+    pg.textSize(14);
+    pg.textAlign(LEFT, CENTER);
+    pg.text(rows[i].name, padX, yMid);
+
+    pg.textAlign(RIGHT, CENTER);
+    pg.text(rows[i].pct, padX + innerW, yMid);
+  }
+
+  let tBottomY = ty + 6 + rows.length * rowH;
+  pg.stroke(35, 33, 30, 180);
+  pg.strokeWeight(1.2);
+  pg.line(padX, tBottomY, padX + innerW, tBottomY);
+
+  pg.noStroke();
+  pg.fill(35, 33, 30);
+  pg.textSize(15);
+  pg.textAlign(CENTER, TOP);
+  pg.text(`MFG: ${todayStr}\nEXP: ${todayStr}`, padX + innerW / 2, tBottomY + 20);
+
+  pg.save(`emotion-${hexCode.slice(1)}-${todayStr}.png`);
+  pg.remove();
+}
+
+function wrapTextLines(g, rawText, maxW) { // 👈 바뀐 부분 (긴 글 줄바꿈 도우미 함수)
+  let paragraphs = (rawText || "").split("\n");
+  let result = [];
+  for (let p of paragraphs) {
+    if (p.length === 0) {
+      result.push("");
+      continue;
+    }
+    let line = "";
+    for (let ch of p) {
+      let testLine = line + ch;
+      if (g.textWidth(testLine) > maxW - 32 && line.length > 0) {
+        result.push(line);
+        line = ch;
+      } else {
+        line = testLine;
+      }
+    }
+    result.push(line);
+  }
+  return result.length > 0 ? result : [""];
 }
