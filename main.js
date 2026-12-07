@@ -15,26 +15,29 @@ function setup() {
   textFont("helvetica")
 
 //sec1
-let sliderW=windowWidth * 0.45
+let sliderW=windowWidth * 0.5
 let sliderX = windowWidth / 2 - sliderW / 2;
+let sec1CenterY = windowHeight * 0.5;
 
 sliderR = createSlider(0, 100, 20);
-  setupSlider(sliderR, sliderX, 125, sliderW, "#9a6167");
+  setupSlider(sliderR, sliderX, sec1CenterY - 25, sliderW, "#9a6167");
 
   sliderG = createSlider(0, 100, 20);
-  setupSlider(sliderG, sliderX, 185, sliderW, "#a4c199");
+  setupSlider(sliderG, sliderX, sec1CenterY + 35, sliderW, "#a4c199");
 
   sliderB = createSlider(0, 100, 20);
-  setupSlider(sliderB, sliderX, 245, sliderW, "#98b3c8") 
+  setupSlider(sliderB, sliderX, sec1CenterY + 95, sliderW, "#98b3c8") 
  
 //sec3
   let journalW = constrain(windowWidth * 0.45, 260, 520);
   let journalH = constrain(windowWidth * 0.16, 130, 180);
   let journalX = windowWidth / 2 - journalW / 2;
+  let sec3CenterY = windowHeight * 2 + windowHeight * 0.5;
+  let journalTopY = sec3CenterY - journalH / 2;
 
   journalInput=createElement("textarea");
   journalInput.style("font-family", "Georgia");
-  journalInput.position(journalX, windowHeight * 2 + 260);
+  journalInput.position(journalX, journalTopY);
   journalInput.size(journalW, journalH);
 
 }
@@ -79,11 +82,29 @@ sliderB.elt.style.setProperty("--pct", `${valB}%`);
   text("Sadness / Destress", sliderX, 238);
   textAlign(LEFT, BASELINE);
 
+  textSize(20);
+  textLeading(28);
+  fill(65,62,59);
+  text("Adjust the sliders based on the emotions you felt today\nMove through each feeling gently at your own pace",
+    sliderX,78);
+    textLeading(16);
+
 //sec2
 let centerX=windowWidth/2;
-let topY=windowHeight+285;
+let sec2CenterY = windowHeight + windowHeight * 0.5;
+let topY = sec2CenterY - 105;
 let inkH = map(total, 0, 300, 0, 215);
 let surfaceY = (topY + 238) - inkH; 
+
+  noStroke();
+  textSize(20);
+  textLeading(28);
+  fill(65,62,59);
+  textAlign(CENTER, TOP);
+  text("This is the color and amount of the emotions you feel\nAll feelings are okay—what matters is taking time to process them",
+    centerX,topY - 115);
+   textAlign(LEFT, BASELINE);
+  textLeading(16);
 
   if (inkH > 1) {
     fill(r, g, b, 185);
@@ -122,15 +143,26 @@ let surfaceY = (topY + 238) - inkH;
   let journalW = constrain(windowWidth * 0.45, 260, 520); 
   let journalH = constrain(windowWidth * 0.16, 130, 180); 
   let journalX = windowWidth / 2 - journalW / 2; 
-  let journalTopY = windowHeight * 2 + 260;
+  let sec3CenterY = windowHeight * 2 + windowHeight * 0.5
+  let journalTopY = sec3CenterY - journalH / 2;
+
+  journalInput.position(journalX, journalTopY); // 👈 바뀐 부분
+  journalInput.size(journalW, journalH);
 
   fill(0);
   noStroke();
-  textSize(14);
-  text("WRITE YOUR REFLECTION", journalX, journalTopY - 20);
-
+  textSize(20);
+  textLeading(28);
+  fill(65, 62, 59); 
+  text( 
+    "Write about how you feel today\nShare what your mood is like and why you felt that way", // 👈 바뀐 부분
+    journalX, 
+    journalTopY - 44);
+  textLeading(16);
+  
+  fill(0);
   textSize(12);
-  text(`${currentChars} / ${targetChars} chars`, journalX, journalTopY + journalH + 25);
+  text(`${currentChars} / ${targetChars} chars`, journalX, journalTopY - 72);
 
   if (currentChars >= targetChars && total > 0) {
     fill(35, 33, 30);
