@@ -8,20 +8,34 @@ body {
 .btnTo2,
 .btnTo3 {
   position: absolute;
-  left: 100px;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 10;
-  padding: 8px 16px;
-  color: #23211e;
+  padding: 10px 22px;
+  background-color: transparent;
+  border: 1px solid rgba(35, 33, 30, 0.28);
+  border-radius: 999px;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  letter-spacing: 0.08em;
   font-size: 12px;
 }
 
-.btnTo2 {
-  top: calc(100vh - 70px);
+.btnTo2:hover,
+.btnTo3:hover { 
+  background-color: rgba(35, 33, 30, 0.06);
+  border-color: rgba(35, 33, 30, 0.55);
 }
 
+.btnTo2:active,
+.btnTo3:active { 
+  transform: translateX(-50%) scale(0.98);
+}
+
+.btnTo2 {
+  top: calc(100vh - 200px);
+}
 .btnTo3 {
-  top: calc(200vh - 70px);
+  top: calc(200vh - 200px);
 }
 
 input[type="range"].emotion-slider {

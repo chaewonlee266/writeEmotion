@@ -20,13 +20,13 @@ let sliderX = windowWidth / 2 - sliderW / 2;
 let sec1CenterY = windowHeight * 0.5;
 
 sliderR = createSlider(0, 100, 20);
-  setupSlider(sliderR, sliderX, sec1CenterY - 25, sliderW, "#9a6167");
+setupSlider(sliderR, sliderX, sec1CenterY - 45, sliderW, "#9a6167");
 
-  sliderG = createSlider(0, 100, 20);
-  setupSlider(sliderG, sliderX, sec1CenterY + 35, sliderW, "#a4c199");
+sliderG = createSlider(0, 100, 20);
+setupSlider(sliderG, sliderX, sec1CenterY + 37, sliderW, "#a4c199");
 
-  sliderB = createSlider(0, 100, 20);
-  setupSlider(sliderB, sliderX, sec1CenterY + 95, sliderW, "#98b3c8") 
+sliderB = createSlider(0, 100, 20);
+setupSlider(sliderB, sliderX, sec1CenterY + 119, sliderW, "#98b3c8");
  
 //sec3
   let journalW = constrain(windowWidth * 0.45, 260, 520);
@@ -38,6 +38,7 @@ sliderR = createSlider(0, 100, 20);
   journalInput=createElement("textarea");
   journalInput.style("font-family", "Georgia");
   journalInput.position(journalX, journalTopY);
+  journalInput.attribute("placeholder", "Write up to the character count below...");
   journalInput.size(journalW, journalH);
 
 }
@@ -73,28 +74,40 @@ sliderB.elt.style.setProperty("--pct", `${valB}%`);
   }
 
   //sec1
+  let sec1CenterY = windowHeight * 0.5;
+  sliderR.style("width", `${sliderW}px`); 
+  sliderG.style("width", `${sliderW}px`); 
+  sliderB.style("width", `${sliderW}px`); 
+  sliderR.position(sliderX, sec1CenterY - 45); 
+  sliderG.position(sliderX, sec1CenterY + 37); 
+  sliderB.position(sliderX, sec1CenterY + 119); 
+
   fill(0);
   noStroke();
   textSize(13);
   textAlign(LEFT, BOTTOM);
-  text("Anger / Disgust", sliderX, 118);
-  text("Embarrassment / Guilt", sliderX, 178);
-  text("Sadness / Destress", sliderX, 238);
+  text("Anger / Disgust", sliderX, sec1CenterY - 53);
+  text("Embarrassment / Guilt", sliderX, sec1CenterY + 29);
+  text("Sadness / Destress", sliderX, sec1CenterY + 111);
   textAlign(LEFT, BASELINE);
 
   textSize(20);
   textLeading(28);
   fill(65,62,59);
-  text("Adjust the sliders based on the emotions you felt today\nMove through each feeling gently at your own pace",
-    sliderX,78);
+  text("Adjust the sliders based on the emotions you felt today\nMove through each feeling at your own pace",
+    sliderX,sec1CenterY - 145);
     textLeading(16);
 
 //sec2
 let centerX=windowWidth/2;
 let sec2CenterY = windowHeight + windowHeight * 0.5;
-let topY = sec2CenterY - 105;
-let inkH = map(total, 0, 300, 0, 215);
-let surfaceY = (topY + 238) - inkH; 
+let s = 1.25;
+let bottleH = 245 * s;
+let topY = sec2CenterY - bottleH / 2 + 12;
+let inkMaxH = 215 * s;
+let inkH = map(total, 0, 300, 0, inkMaxH);
+let liquidBottomY = topY + 238 * s;
+let surfaceY = liquidBottomY - inkH;
 
   noStroke();
   textSize(20);
@@ -102,7 +115,7 @@ let surfaceY = (topY + 238) - inkH;
   fill(65,62,59);
   textAlign(CENTER, TOP);
   text("This is the color and amount of the emotions you feel\nAll feelings are okay—what matters is taking time to process them",
-    centerX,topY - 115);
+    centerX,topY - 145);
    textAlign(LEFT, BASELINE);
   textLeading(16);
 
@@ -112,29 +125,28 @@ let surfaceY = (topY + 238) - inkH;
     beginShape();
     for (let i = 0; i <= 20; i++) {
       let t = i / 20;
-      let px = lerp(centerX - 93, centerX + 93, t);
-      let wave = sin(frameCount * 0.04 + t * TWO_PI) * 2.8;
+      let px = lerp(centerX - 93 * s, centerX + 93 * s, t); 
+      let wave = sin(frameCount * 0.04 + t * TWO_PI) * (2.8 * s);
       vertex(px, surfaceY + wave);
     }
-    vertex(centerX + 93, topY + 238);
-    vertex(centerX - 93, topY +238);
+    vertex(centerX + 93 * s, liquidBottomY); 
+    vertex(centerX - 93 * s, liquidBottomY);
     endShape(CLOSE);
   }
   
   fill(166, 134, 98);
   stroke(122, 96, 68, 145);
   strokeWeight(1.2);
-  rect(centerX - 26, topY - 34, 52, 19, 3);
+  rect(centerX - 26 * s, topY - 34 * s, 52 * s, 19 * s, 3 * s);
   noStroke();
   fill(255, 255, 255, 55);
-  rect(centerX - 23, topY - 32, 46, 3, 2);
-
+  rect(centerX - 23 * s, topY - 32 * s, 46 * s, 3 * s, 2 * s);
 
   fill(249, 247, 244, 50);
   stroke(255);
   strokeWeight(2);
-  rect(centerX - 29, topY - 24, 58, 24, 2);
-  rect(centerX - 100, topY, 200, 245, 14);
+  rect(centerX - 29 * s, topY - 24 * s, 58 * s, 24 * s, 2 * s);
+  rect(centerX - 100 * s, topY, 200 * s, 245 * s, 14 * s);
 
 //sec3
 
@@ -146,7 +158,7 @@ let surfaceY = (topY + 238) - inkH;
   let sec3CenterY = windowHeight * 2 + windowHeight * 0.5
   let journalTopY = sec3CenterY - journalH / 2;
 
-  journalInput.position(journalX, journalTopY); // 👈 바뀐 부분
+  journalInput.position(journalX, journalTopY);
   journalInput.size(journalW, journalH);
 
   fill(0);
@@ -155,20 +167,95 @@ let surfaceY = (topY + 238) - inkH;
   textLeading(28);
   fill(65, 62, 59); 
   text( 
-    "Write about how you feel today\nShare what your mood is like and why you felt that way", // 👈 바뀐 부분
+    "Write about how you feel today\nDescribe what your mood is like and why you felt that way", // 👈 바뀐 부분
     journalX, 
-    journalTopY - 44);
+    journalTopY - 72);
   textLeading(16);
   
   fill(0);
   textSize(12);
-  text(`${currentChars} / ${targetChars} chars`, journalX, journalTopY - 72);
+  text(`${currentChars} / ${targetChars} chars`, journalX, journalTopY + journalH + 25);
 
   if (currentChars >= targetChars && total > 0) {
+    let labelW = journalW; 
+    let labelX = journalX;
+    let labelY = journalTopY + journalH + 45; 
+
+    let hexR = hex(constrain(round(r), 0, 255), 2); 
+    let hexG = hex(constrain(round(g), 0, 255), 2);
+    let hexB = hex(constrain(round(b), 0, 255), 2); 
+    let hexCode = `#${hexR}${hexG}${hexB}`;
+
+    stroke(35, 33, 30); 
+    strokeWeight(3.5); 
+    line(labelX, labelY, labelX + labelW, labelY);
+
+    noStroke(); 
     fill(35, 33, 30);
-    textSize(13);
-    text(`Anger / Disgust: ${perR}%`, journalX, journalTopY + journalH + 55); 
-    text(`Embarrassment / Guilt: ${perG}%`, journalX, journalTopY + journalH + 78); 
-    text(`Sadness / Destress: ${perB}%`, journalX, journalTopY + journalH + 101); 
+    textSize(min(26, labelW * 0.062)); 
+    textAlign(LEFT, CENTER); 
+    text(`MIXED EMOTION ${hexCode}`, labelX, labelY + 24)
+
+    stroke(35, 33, 30); 
+    strokeWeight(3.5); 
+    line(labelX, labelY + 48, labelX + labelW, labelY + 48);
+
+    let tableTopY = labelY + 68; 
+    noStroke(); 
+    fill(35, 33, 30); 
+    textSize(12); 
+    textAlign(RIGHT, BOTTOM); 
+    text("% Daily Value", labelX + labelW, tableTopY); 
+
+    let rows = [ 
+      { name: "Anger / Disgust", pct: `${perR}%` },
+      { name: "Embarrassment / Guilt", pct: `${perG}%` },
+      { name: "Sadness / Destress", pct: `${perB}%` }
+    ];
+
+    let rowH = 34;
+    for (let i = 0; i < rows.length; i++) {
+      let y1 = tableTopY + 6 + i * rowH;
+      let yMid = y1 + rowH / 2;
+
+      stroke(35, 33, 30, 180);
+      strokeWeight(1.2);
+      line(labelX, y1, labelX + labelW, y1);
+
+      noStroke();
+      fill(35, 33, 30);
+      textSize(14);
+      textAlign(LEFT, CENTER);
+      text(rows[i].name, labelX, yMid);
+
+      textAlign(RIGHT, CENTER);
+      text(rows[i].pct, labelX + labelW, yMid);
+    }
+
+    let tableBottomY = tableTopY + 6 + rows.length * rowH;
+    stroke(35, 33, 30, 180); 
+    strokeWeight(1.2);
+    line(labelX, tableBottomY, labelX + labelW, tableBottomY);
+
+    let now = new Date();
+    let formatYYMMDD = (d) => {
+      let yy = String(d.getFullYear()).slice(-2);
+      let mm = String(d.getMonth() + 1).padStart(2, "0");
+      let dd = String(d.getDate()).padStart(2, "0");
+      return `${yy}${mm}${dd}`;
+    };
+    let todayStr = formatYYMMDD(now);
+
+    noStroke();
+    fill(35, 33, 30);
+    textSize(15);
+    textAlign(CENTER, TOP);
+    text(
+      `MFG: ${todayStr}\nEXP: ${todayStr}`,
+      labelX + labelW / 2,
+      tableBottomY + 20
+    );
+
+    textAlign(LEFT, BASELINE); 
   }
 }
